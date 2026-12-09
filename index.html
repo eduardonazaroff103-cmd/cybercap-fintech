@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cybercap | Cadastro de Investidor e Frota</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="min-h-screen antialiased">
+  <form class="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10" action="#">
+
+    <!-- Cabeçalho -->
+    <header class="flex flex-col gap-5 border-b border-linha pb-6 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex items-center gap-4">
+        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-linha bg-cartao text-verde">
+          <svg class="icone h-5 w-5" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+        </span>
+        <div>
+          <div class="flex flex-wrap items-center gap-3">
+            <h1 class="text-xl font-bold">Cybercap</h1>
+            <span class="rounded-full border border-linha bg-cartao px-3 py-1 text-xs text-suave">Outubro 2026</span>
+          </div>
+          <p class="mt-1 text-sm text-suave">Módulo de Cadastros • Gestão Financeira de Frotas Autônomas</p>
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <button type="reset" class="flex flex-1 items-center justify-center gap-2 rounded-xl border border-linha bg-cartao px-4 py-2.5 text-sm font-medium text-suave transition hover:text-texto sm:flex-none">
+          <svg class="icone" viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.7L3 8M3 3v5h5"/></svg> Limpar
+        </button>
+        <button type="button" class="flex flex-1 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-200 sm:flex-none">
+          <svg class="icone" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg> Salvar Cadastro
+        </button>
+      </div>
+    </header>
+
+    <!-- Abas das etapas -->
+    <nav class="mt-6 grid grid-cols-1 gap-1 rounded-2xl border border-linha bg-cartao p-1.5 sm:grid-cols-3" aria-label="Etapas do cadastro">
+      <span class="aba aba-ativa" aria-current="step">
+        <svg class="icone text-verde" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></svg>
+        1. Investidor &amp; Frota
+      </span>
+      <span class="aba">
+        <svg class="icone text-ciano" viewBox="0 0 24 24"><path d="M5 16l1.5-6A2 2 0 018.4 8.5h7.2a2 2 0 011.9 1.5L19 16M3 16h18v3H3zM7 19v1M17 19v1"/></svg>
+        2. Veículo &amp; Conta
+      </span>
+      <span class="aba">
+        <svg class="icone text-verde" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1112 3v9zM15 3.5A9 9 0 0120.5 9H15z"/></svg>
+        3. Sócio (Split)
+      </span>
+    </nav>
+
+    <main class="mt-6 space-y-6">
+
+      <!-- Dados do investidor -->
+      <section class="cartao p-5 sm:p-6" aria-labelledby="t-investidor">
+        <div class="flex flex-col gap-4 border-b border-linha pb-5 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h2 id="t-investidor" class="text-lg font-semibold">Dados do Investidor</h2>
+            <p class="mt-1 text-sm text-suave">Titularidade jurídica ou física proprietária da operação</p>
+          </div>
+          <fieldset class="flex w-fit rounded-xl border border-linha bg-campo p-1 text-sm font-semibold">
+            <legend class="sr-only">Situação do investidor</legend>
+            <label class="cursor-pointer">
+              <input type="radio" name="situacao" value="novo" class="peer sr-only" checked />
+              <span class="block rounded-lg px-3 py-1.5 text-suave peer-checked:bg-zinc-800 peer-checked:text-texto peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-verde">Novo Investidor</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="situacao" value="existente" class="peer sr-only" />
+              <span class="block rounded-lg px-3 py-1.5 text-suave peer-checked:bg-zinc-800 peer-checked:text-texto peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-verde">Já Cadastrado</span>
+            </label>
+          </fieldset>
+        </div>
+
+        <div class="mt-5 grid gap-5 sm:grid-cols-2">
+          <div class="sm:col-span-2">
+            <label for="nome" class="rotulo">Nome Completo / Razão Social *</label>
+            <input id="nome" type="text" class="campo" placeholder="Ex: Apex Mobility Capital S.A." required />
+          </div>
+          <div>
+            <label for="documento" class="rotulo">CPF ou CNPJ *</label>
+            <input id="documento" type="text" inputmode="numeric" class="campo font-mono" placeholder="00.000.000/0001-00" required />
+          </div>
+          <div>
+            <label for="telefone" class="rotulo">Telefone *</label>
+            <input id="telefone" type="tel" class="campo font-mono" placeholder="(11) 99876-5432" required />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="email" class="rotulo">E-mail Corporativo *</label>
+            <input id="email" type="email" class="campo" placeholder="tesouraria@apexmobility.com.br" required />
+          </div>
+        </div>
+      </section>
+
+      <!-- Dados da frota -->
+      <section class="cartao p-5 sm:p-6" aria-labelledby="t-frota">
+        <div class="border-b border-linha pb-5">
+          <h2 id="t-frota" class="text-lg font-semibold">Dados da Frota Vinculada</h2>
+          <p class="mt-1 text-sm text-suave">Agrupamento operacional sob gestão deste investidor</p>
+        </div>
+        <div class="mt-5 grid gap-5 sm:grid-cols-[1fr_16rem]">
+          <div>
+            <label for="frota" class="rotulo">Nome da Frota *</label>
+            <input id="frota" type="text" class="campo" placeholder="Ex: Frota Paulista Prime" required />
+          </div>
+          <div>
+            <label for="data" class="rotulo">Data de Cadastro *</label>
+            <input id="data" type="date" class="campo" value="2026-10-15" required />
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabela -->
+      <section class="cartao overflow-hidden" aria-labelledby="t-lista">
+        <div class="flex items-start justify-between gap-4 p-5 sm:p-6">
+          <div>
+            <h2 id="t-lista" class="text-lg font-semibold">Frotas &amp; Investidores Cadastrados</h2>
+            <p class="mt-1 text-sm text-suave">Frotas vinculadas aos respectivos investidores titulares</p>
+          </div>
+          <span class="shrink-0 rounded-full border border-linha bg-campo px-3 py-1 text-xs font-medium">2 registros</span>
+        </div>
+
+        <table class="w-full text-left">
+          <thead class="border-y border-linha text-xs font-semibold uppercase tracking-wider text-zinc-500">
+            <tr>
+              <th scope="col" class="px-5 py-3 sm:px-6">Frota</th>
+              <th scope="col" class="px-3 py-3">Investidor titular</th>
+              <th scope="col" class="hidden px-3 py-3 md:table-cell">Cadastro</th>
+              <th scope="col" class="px-5 py-3 text-right sm:px-6">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-linha">
+            <tr>
+              <td class="px-5 py-4 sm:px-6">
+                <p class="font-semibold">Frota Faria Lima Alpha</p>
+                <p class="text-xs text-zinc-500">ID #101</p>
+              </td>
+              <td class="px-3 py-4">
+                <p class="font-medium">Vanguardia Ventures Ltda</p>
+                <p class="font-mono text-xs text-zinc-500">34.812.900/0001-42</p>
+              </td>
+              <td class="hidden px-3 py-4 text-sm md:table-cell">02 Out 2026</td>
+              <td class="px-5 py-4 sm:px-6">
+                <div class="flex justify-end gap-3 text-suave">
+                  <button type="button" class="transition hover:text-texto" aria-label="Ver Frota Faria Lima Alpha">
+                    <svg class="icone h-5 w-5" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                  <button type="button" class="transition hover:text-red-400" aria-label="Excluir Frota Faria Lima Alpha">
+                    <svg class="icone h-5 w-5" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr class="bg-white/[0.02]">
+              <td class="px-5 py-4 sm:px-6">
+                <p class="font-semibold">Frota Berrini Express</p>
+                <p class="text-xs text-zinc-500">ID #102</p>
+              </td>
+              <td class="px-3 py-4">
+                <p class="font-medium">Rafael Mendes Holding</p>
+                <p class="font-mono text-xs text-zinc-500">48.109.221/0001-88</p>
+              </td>
+              <td class="hidden px-3 py-4 text-sm md:table-cell">08 Out 2026</td>
+              <td class="px-5 py-4 sm:px-6">
+                <div class="flex justify-end gap-3 text-suave">
+                  <button type="button" class="transition hover:text-texto" aria-label="Ver Frota Berrini Express">
+                    <svg class="icone h-5 w-5" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                  <button type="button" class="transition hover:text-red-400" aria-label="Excluir Frota Berrini Express">
+                    <svg class="icone h-5 w-5" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </form>
+</body>
+</html>
